@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    // File Layout
+    "outDir": "./dist",        // Cartella destinazione dei file compilati JS
+
+    // Environment Settings
+    "module": "esnext",        // Supporto per moduli ES6
+    "target": "esnext",        // Versione JS output più aggiornata (ESNext)
+    "lib": ["esnext", "dom"],         // Librerie di runtime supportate (ESNext + DOM)
+
+    // Other Outputs
+    "sourceMap": true,         // Per facilitare il debug con mappe sorgente
+    "declaration": true,       // Genera file di dichiarazione .d.ts per il codice TS
+    "declarationMap": true,    // Mappe per i file di dichiarazione
+
+    // Stricter Typechecking Options
+    "noUncheckedIndexedAccess": true,   // Controlla gli accessi a indici non garantiti (es. array)
+    "exactOptionalPropertyTypes": true, // Razionalizza i tipi delle proprietà opzionali
+
+    // Style Options (scegli di attivarle gradualmente)
+    // "noImplicitReturns": true,
+    // "noUnusedLocals": true,
+    // "noUnusedParameters": true,
+
+    // Recommended Options
+    "strict": true,                   // Abilita tutte le opzioni di controllo stretto
+    "jsx": "react-jsx",               // Supporto JSX per React moderno
+    "verbatimModuleSyntax": true,     // Usa la sintassi del modulo così com'è (utile per ESM)
+    "isolatedModules": true,          // Necessario per tool di build moderni come Babel o esbuild
+    "noUncheckedSideEffectImports": true, // Evita import con effetti collaterali non gestiti
+    "moduleDetection": "force",       // Forza il rilevamento dei moduli
+    "skipLibCheck": true              // Evita il controllo tipo nelle librerie esterne (velocizza)
+  },
+  "include": ["*.ts", "*.js"],
+  "exclude": ["node_modules", "**/*.spec.ts", "**/*.spec.js"]
+}

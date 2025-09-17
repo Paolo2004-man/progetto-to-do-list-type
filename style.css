@@ -1,0 +1,674 @@
+/* Tema Militare per Arsenale Italiano - Gestione Armi */
+:root {
+  --military-dark: #2F3E1F;
+  --military-medium: #4A5B3C;
+  --military-light: #768C65;
+  --military-accent: #9C8C45;
+  --military-text: #E8E1C7;
+  --military-highlight: #C19A6B;
+  --military-danger: #8B4513;
+  --military-success: #556B2F;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body {
+  background-color: var(--military-dark);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(0, 0, 0, 0.2) 0%, transparent 20%),
+    linear-gradient(45deg, transparent 98%, rgba(0, 0, 0, 0.1) 99%),
+    linear-gradient(-45deg, transparent 98%, rgba(0, 0, 0, 0.1) 99%);
+  background-size: 100% 100%, 30px 30px, 30px 30px;
+  color: var(--military-text);
+  min-height: 100vh;
+}
+
+/* Navbar Styling */
+.navbar {
+  background-color: rgba(47, 62, 31, 0.95);
+  border-bottom: 2px solid var(--military-accent);
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: var(--military-highlight);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nav-logo i {
+  color: var(--military-accent);
+  font-size: 1.5rem;
+}
+
+.nav-search {
+  position: relative;
+  flex: 0 1 300px;
+}
+
+.nav-search input {
+  width: 100%;
+  padding: 10px 15px 10px 40px;
+  border: 1px solid var(--military-medium);
+  border-radius: 3px;
+  background-color: rgba(234, 225, 199, 0.1);
+  color: var(--military-text);
+  outline: none;
+}
+
+.nav-search input:focus {
+  border-color: var(--military-accent);
+  box-shadow: 0 0 5px rgba(156, 140, 69, 0.5);
+}
+
+.nav-search i {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--military-light);
+}
+
+.nav-menu {
+  display: flex;
+  gap: 5px;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 15px;
+  background-color: transparent;
+  color: var(--military-text);
+  border: 1px solid var(--military-medium);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.nav-btn:hover {
+  background-color: var(--military-medium);
+  border-color: var(--military-accent);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: var(--military-medium);
+  border: 1px solid var(--military-accent);
+  border-radius: 3px;
+  width: 200px;
+  display: none;
+  z-index: 1000;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  color: var(--military-text);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(156, 140, 69, 0.2);
+}
+
+.dropdown-menu a:hover {
+  background-color: var(--military-accent);
+  color: var(--military-dark);
+}
+
+.dropdown-menu a:last-child {
+  border-bottom: none;
+}
+
+.nav-toggle {
+  display: none;
+  color: var(--military-text);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Container principale */
+.container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: rgba(47, 62, 31, 0.9);
+  border: 2px solid var(--military-accent);
+  border-radius: 5px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, 
+    var(--military-dark) 0%, 
+    var(--military-accent) 30%, 
+    var(--military-accent) 70%, 
+    var(--military-dark) 100%);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--military-accent);
+  position: relative;
+}
+
+.header h1 {
+  font-size: 2.2rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--military-highlight);
+  text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.7);
+  margin-bottom: 5px;
+}
+
+.header p {
+  color: var(--military-light);
+  font-style: italic;
+}
+
+.header::after {
+  content: "✪";
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--military-dark);
+  color: var(--military-accent);
+  padding: 0 10px;
+  font-size: 1.2rem;
+}
+
+/* Sezione input */
+.input-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+#weaponInput {
+  flex: 1;
+  min-width: 250px;
+  padding: 12px 15px;
+  border: 1px solid var(--military-medium);
+  border-radius: 3px;
+  background-color: rgba(234, 225, 199, 0.1);
+  color: var(--military-text);
+  font-size: 1rem;
+  outline: none;
+}
+
+#weaponInput:focus {
+  border-color: var(--military-accent);
+  box-shadow: 0 0 5px rgba(156, 140, 69, 0.5);
+}
+
+#weaponInput::placeholder {
+  color: rgba(232, 225, 199, 0.6);
+}
+
+#weaponType {
+  padding: 12px 15px;
+  border: 1px solid var(--military-medium);
+  border-radius: 3px;
+  background-color: rgba(74, 91, 60, 0.5);
+  color: var(--military-text);
+  font-size: 1rem;
+  outline: none;
+  cursor: pointer;
+  min-width: 180px;
+}
+
+#weaponType option {
+  background-color: var(--military-medium);
+}
+
+.add-btn {
+  padding: 12px 20px;
+  background-color: var(--military-medium);
+  color: var(--military-text);
+  border: 1px solid var(--military-accent);
+  border-radius: 3px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.add-btn:hover {
+  background-color: var(--military-accent);
+  color: var(--military-dark);
+}
+
+/* Lista armi */
+.weapons-list {
+  list-style-type: none;
+  margin-bottom: 20px;
+}
+
+.weapon-item {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  margin-bottom: 10px;
+  background-color: rgba(74, 91, 60, 0.3);
+  border: 1px solid var(--military-medium);
+  border-radius: 3px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.weapon-item:hover {
+  background-color: rgba(74, 91, 60, 0.5);
+  border-color: var(--military-accent);
+}
+
+.weapon-item.retired {
+  opacity: 0.7;
+  background-color: rgba(47, 62, 31, 0.5);
+}
+
+.weapon-item.retired .weapon-text {
+  text-decoration: line-through;
+  color: var(--military-light);
+}
+
+.weapon-checkbox {
+  margin-right: 15px;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--military-accent);
+  cursor: pointer;
+}
+
+.weapon-text {
+  flex: 1;
+  word-break: break-word;
+  font-weight: 500;
+}
+
+.weapon-type {
+  margin-left: 15px;
+  padding: 5px 10px;
+  background-color: rgba(156, 140, 69, 0.2);
+  border-radius: 3px;
+  font-size: 0.8rem;
+  color: var(--military-highlight);
+}
+
+.weapon-delete {
+  background: none;
+  border: none;
+  color: var(--military-light);
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 0 5px;
+  margin-left: 10px;
+  transition: color 0.3s ease;
+}
+
+.weapon-delete:hover {
+  color: #c13c3c;
+}
+
+.weapon-item::before {
+  content: "•";
+  position: absolute;
+  left: -10px;
+  color: var(--military-accent);
+  font-size: 1.5rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 30px;
+  color: var(--military-light);
+  font-style: italic;
+}
+
+/* Statistiche e azioni */
+.stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background-color: rgba(74, 91, 60, 0.3);
+  border: 1px solid var(--military-medium);
+  border-radius: 3px;
+  margin-top: 20px;
+}
+
+#weaponCount {
+  font-weight: bold;
+  color: var(--military-highlight);
+}
+
+.quick-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.action-btn {
+  padding: 8px 15px;
+  background-color: transparent;
+  color: var(--military-text);
+  border: 1px solid var(--military-medium);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.action-btn:hover {
+  background-color: var(--military-medium);
+  border-color: var(--military-accent);
+}
+
+/* Modal Statistiche */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  background-color: var(--military-medium);
+  margin: 5% auto;
+  padding: 0;
+  border: 2px solid var(--military-accent);
+  border-radius: 5px;
+  width: 80%;
+  max-width: 700px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.modal-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, 
+    var(--military-dark) 0%, 
+    var(--military-accent) 30%, 
+    var(--military-accent) 70%, 
+    var(--military-dark) 100%);
+}
+
+.modal-header {
+  padding: 15px 20px;
+  background-color: rgba(47, 62, 31, 0.8);
+  border-bottom: 1px solid var(--military-accent);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h2 {
+  color: var(--military-highlight);
+  font-size: 1.5rem;
+}
+
+.close {
+  color: var(--military-text);
+  font-size: 2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.close:hover {
+  color: var(--military-accent);
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background-color: rgba(47, 62, 31, 0.5);
+  border: 1px solid var(--military-accent);
+  border-radius: 5px;
+  padding: 15px;
+  text-align: center;
+}
+
+.stat-card i {
+  font-size: 2rem;
+  color: var(--military-accent);
+  margin-bottom: 10px;
+}
+
+.stat-card h3 {
+  color: var(--military-highlight);
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+}
+
+.stat-card p {
+  color: var(--military-light);
+  font-size: 0.9rem;
+}
+
+.weapon-types-stats {
+  background-color: rgba(47, 62, 31, 0.5);
+  border: 1px solid var(--military-accent);
+  border-radius: 5px;
+  padding: 15px;
+}
+
+.weapon-types-stats h3 {
+  color: var(--military-highlight);
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+#weaponTypesChart {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.chart-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.chart-color {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  border: 1px solid var(--military-accent);
+}
+
+.chart-label {
+  flex: 1;
+  color: var(--military-text);
+}
+
+.chart-value {
+  color: var(--military-highlight);
+  font-weight: bold;
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: var(--military-medium);
+    border: 1px solid var(--military-accent);
+    border-radius: 3px;
+    width: 200px;
+    z-index: 1000;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  }
+  
+  .nav-menu.active {
+    display: flex;
+  }
+  
+  .nav-item {
+    width: 100%;
+  }
+  
+  .nav-btn {
+    width: 100%;
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid rgba(156, 140, 69, 0.2);
+  }
+  
+  .nav-btn:last-child {
+    border-bottom: none;
+  }
+  
+  .dropdown-menu {
+    position: static;
+    width: 100%;
+    border: none;
+    box-shadow: none;
+  }
+  
+  .nav-toggle {
+    display: block;
+  }
+  
+  .input-section {
+    flex-direction: column;
+  }
+  
+  #weaponInput, #weaponType, .add-btn {
+    width: 100%;
+  }
+  
+  .stats {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .quick-actions {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-container {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  .nav-logo {
+    order: 1;
+  }
+  
+  .nav-toggle {
+    order: 2; 
+  }
+}
+
+/* --- AGGIUNTE PER TASK --- */
+.task-container h2 {
+  color: var(--military-highlight);
+  margin-bottom: 10px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  background-color: rgba(74, 91, 60, 0.3);
+  border: 1px solid var(--military-medium);
+  border-radius: 3px;
+  padding: 10px;
+  margin-bottom: 8px;
+  gap: 10px;
+}
+
+.task-item.done span {
+  text-decoration: line-through;
+  color: var(--military-light);
+  flex-grow: 1;
+}
+
+.task-item span {
+  flex-grow: 1;
+}
+
+.task-item button {
+  background: none;
+  border: none;
+  color: var(--military-danger);
+  cursor: pointer;
+  font-size: 1.2rem;
+}
